@@ -1,0 +1,13 @@
+# Virtual environment
+.venv/
+venv/
+
+.idea/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Uploaded images
+static/uploads/*
+!static/uploads/.gitkeep

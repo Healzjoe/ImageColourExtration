@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Colour Extractor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+<h1> Image Colour Extractor </h1>
+
+<p>Upload an image to discover its 10 most common colours.</p>
+
+<form action="/" method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+
+    <button type="submit">Extract Colours</button>
+</form>
+<div class="colour-grid">
+    {% for colour in hex_colours %}
+        <div class="colour-card">
+<div class="colour-card">
+    <div class="colour-swatch"
+         style="background-color: {{ colour }};"
+         onclick="copyColour('{{ colour }}')">
+        <span class="hex-overlay">
+            {{ colour }} -
+            Click to Copy
+        </span>
+
+    </div>
+</div>
+        </div>
+    {% endfor %}
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
